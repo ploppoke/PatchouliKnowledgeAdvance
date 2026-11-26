@@ -1,0 +1,12 @@
+/.venv/
+/build/
+/dist/
+/out/
+__pycache__/
+*.egg-info/
+*.gba
+*.elf
+*.map
+*.sav
+*.srm
+*.ss[0-9]

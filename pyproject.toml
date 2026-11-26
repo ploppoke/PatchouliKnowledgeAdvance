@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PatchouliKnowledgeAdvance"
+version = "0.1.0"
+description = "Guarded decomp source edits and isolated GBA recompilation"
+requires-python = ">=3.10"
+dependencies = ["gba-tools>=0.1.0"]
+
+[project.scripts]
+pka = "pka.cli:main"
+
+[tool.setuptools]
+packages = ["pka"]
