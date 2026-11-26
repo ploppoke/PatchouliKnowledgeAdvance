@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "base": {"commit": "681f99b72b7db5506bec869a5a4bf1a0eb7f936c", "charmap": "charmap.txt"},
+  "edits": [
+    {
+      "kind": "game-text", "path": "src/data/region_map/region_map_sections.json",
+      "anchor": "\"id\": \"MAPSEC_LITTLEROOT_TOWN\"", "end": "\"id\": \"MAPSEC_OLDALE_TOWN\"",
+      "expect_before": "LITTLEROOT TOWN", "value": "SCARLET MANSION", "capacity": 16
+    },
+    {
+      "kind": "replace", "path": "data/maps/LittlerootTown/map.json",
+      "expect_before": "\"weather\": \"WEATHER_SUNNY\"", "value": "\"weather\": \"WEATHER_RAIN\""
+    },
+    {
+      "kind": "tile", "path": "data/layouts/InsideOfTruck/map.bin", "layout_table": "data/layouts/layouts.json",
+      "layout": "LAYOUT_INSIDE_OF_TRUCK", "cell": [2, 2], "expect_before": 12819, "value": 12802
+    },
+    {
+      "kind": "species", "path": "src/data/pokemon/species_info/gen_3_families.h",
+      "anchor": "[SPECIES_TREECKO] =", "end": "[SPECIES_GROVYLE] =",
+      "expect_before": {"baseHP": 40, "baseAttack": 45, "baseDefense": 35, "baseSpeed": 70, "baseSpAttack": 65, "baseSpDefense": 55,
+                        "types": "TYPE_GRASS", "speciesName": "Treecko", "categoryName": "Wood Gecko"},
+      "value": {"baseHP": 45, "baseAttack": 40, "baseDefense": 40, "baseSpeed": 85, "baseSpAttack": 90, "baseSpDefense": 75,
+                "types": "TYPE_ICE", "speciesName": "Cirno", "categoryName": "Ice Fairy"}
+    },
+    {
+      "kind": "script", "path": "data/maps/InsideOfTruck/scripts.inc", "anchor": "InsideOfTruck_Text_BoxPrintedWithMonLogo:",
+      "expect_before": "\t.string \"The box is printed with a POKéMON logo.\\p\"\n\t.string \"It's a POKéMON brand moving and\\n\"\n\t.string \"delivery service.$\"",
+      "value": "\t.string \"CIR: Brr! This box\\n\"\n\t.string \"is frozen solid.\\p\"\n\t.string \"Even the truck feels cold.$\"", "capacity": 128
+    }
+  ],
+  "verify": {
+    "generated": [
+      {"path": "src/data/region_map/region_map_entries.h", "contains": ".name = COMPOUND_STRING(\"SCARLET MANSION\")"},
+      {"path": "data/maps/LittlerootTown/header.inc", "contains": "WEATHER_RAIN"}
+    ],
+    "rom": [
+      {"label": "Map name", "symbol": "gRegionMapEntries", "delta": 4, "pointer": true, "kind": "text", "value": "SCARLET MANSION", "capacity": 16},
+      {"label": "Littleroot weather", "symbol": "LittlerootTown", "delta": 21, "kind": "u8", "value": 3},
+      {"label": "Truck tile (2,2)", "symbol": "InsideOfTruck_Layout_Blockdata", "delta": 24, "kind": "u16", "value": 12802},
+      {"label": "Cirno base stats (HP/Atk/Def/Spe/SpA/SpD)", "symbol": "gSpeciesInfo", "symbol_size": 415536,
+       "delta": 66528, "kind": "bytes", "value": [45, 40, 40, 85, 90, 75]},
+      {"label": "Cirno types (Ice/Ice)", "symbol": "gSpeciesInfo", "delta": 66534, "kind": "bytes", "value": [16, 16]},
+      {"label": "Cirno category", "symbol": "gSpeciesInfo", "delta": 66559, "kind": "text", "value": "Ice Fairy", "capacity": 13},
+      {"label": "Cirno name", "symbol": "gSpeciesInfo", "delta": 66572, "kind": "text", "value": "Cirno", "capacity": 13},
+      {"label": "Truck moving-box dialogue", "symbol": "InsideOfTruck_Text_BoxPrintedWithMonLogo", "kind": "text",
+       "value": "CIR: Brr! This box\\nis frozen solid.\\pEven the truck feels cold.", "capacity": 128}
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+Generated src/data/region_map/region_map_entries.h: .name = COMPOUND_STRING("SCARLET MANSION")
+Generated data/maps/LittlerootTown/header.inc: WEATHER_RAIN
+Map name @ 0x083fc9fe (ROM 0x03fc9fe): 'SCARLET MANSION' [cd bd bb cc c6 bf ce 00 c7 bb c8 cd c3 c9 c8 ff]
+Littleroot weather @ 0x08ed2d19 (ROM 0x0ed2d19): 03
+Truck tile (2,2) @ 0x08e93060 (ROM 0x0e93060): 02 32
+Cirno base stats (HP/Atk/Def/Spe/SpA/SpD) @ 0x08c4c5dc (ROM 0x0c4c5dc): 2d 28 28 55 5a 4b
+Cirno types (Ice/Ice) @ 0x08c4c5e2 (ROM 0x0c4c5e2): 10 10
+Cirno category @ 0x08c4c5fb (ROM 0x0c4c5fb): 'Ice Fairy' [c3 d7 d9 00 c0 d5 dd e6 ed ff]
+Cirno name @ 0x08c4c608 (ROM 0x0c4c608): 'Cirno' [bd dd e6 e2 e3 ff]
+Truck moving-box dialogue @ 0x08317102 (ROM 0x0317102): 'CIR: Brr! This box\\nis frozen solid.\\pEven the truck feels cold.' [bd c3 cc f0 00 bc e6 e6 ab 00 ce dc dd e7 00 d6 e3 ec fe dd e7 00 da e6 e3 ee d9 e2 00 e7 e3 e0 dd d8 ad fb bf ea d9 e2 00 e8 dc d9 00 e8 e6 e9 d7 df 00 da d9 d9 e0 e7 00 d7 e3 e0 d8 ad ff]
+SHA-256 ef0d2310986a13051cc30e15f5d19721a28dd47691ef9523a9bba15089edbc0c  pokepka-demo.gba

@@ -1,0 +1,76 @@
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -2,7 +2,7 @@
+   "map_sections": [
+     {
+       "id": "MAPSEC_LITTLEROOT_TOWN",
+-      "name": "LITTLEROOT TOWN",
++      "name": "SCARLET MANSION",
+       "x": 4,
+       "y": 11,
+       "width": 1,
+--- a/data/maps/LittlerootTown/map.json
++++ b/data/maps/LittlerootTown/map.json
+@@ -6,7 +6,7 @@
+   "region": "REGION_HOENN",
+   "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+   "requires_flash": false,
+-  "weather": "WEATHER_SUNNY",
++  "weather": "WEATHER_RAIN",
+   "map_type": "MAP_TYPE_TOWN",
+   "allow_cycling": true,
+   "allow_escaping": false,
+--- a/data/layouts/InsideOfTruck/map.bin
++++ b/data/layouts/InsideOfTruck/map.bin
+@@ -1 +1 @@
+-01 06 02 06 03 06 04 06 05 06 09 06 0a 32 0b 32 0c 32 08 02 11 06 12 32 13 32 14 32 10 02 19 06 1a 06 1b 06 1c 32 18 02 21 06 22 06 23 06 24 06 20 06
++01 06 02 06 03 06 04 06 05 06 09 06 0a 32 0b 32 0c 32 08 02 11 06 12 32 02 32 14 32 10 02 19 06 1a 06 1b 06 1c 32 18 02 21 06 22 06 23 06 24 06 20 06
+--- a/src/data/pokemon/species_info/gen_3_families.h
++++ b/src/data/pokemon/species_info/gen_3_families.h
+@@ -6,13 +6,13 @@
+ #if P_FAMILY_TREECKO
+     [SPECIES_TREECKO] =
+     {
+-        .baseHP        = 40,
+-        .baseAttack    = 45,
+-        .baseDefense   = 35,
+-        .baseSpeed     = 70,
+-        .baseSpAttack  = 65,
+-        .baseSpDefense = 55,
+-        .types = MON_TYPES(TYPE_GRASS),
++        .baseHP        = 45,
++        .baseAttack    = 40,
++        .baseDefense   = 40,
++        .baseSpeed     = 85,
++        .baseSpAttack  = 90,
++        .baseSpDefense = 75,
++        .types = MON_TYPES(TYPE_ICE),
+         .catchRate = 45,
+         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 62 : 65,
+         .evYield_Speed = 1,
+@@ -23,10 +23,10 @@
+         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_DRAGON),
+         .abilities = { ABILITY_OVERGROW, ABILITY_NONE, ABILITY_UNBURDEN },
+         .bodyColor = BODY_COLOR_GREEN,
+-        .speciesName = _("Treecko"),
++        .speciesName = _("Cirno"),
+         .cryId = CRY_TREECKO,
+         .natDexNum = NATIONAL_DEX_TREECKO,
+-        .categoryName = _("Wood Gecko"),
++        .categoryName = _("Ice Fairy"),
+         .height = 5,
+         .weight = 50,
+         .description = COMPOUND_STRING(
+--- a/data/maps/InsideOfTruck/scripts.inc
++++ b/data/maps/InsideOfTruck/scripts.inc
+@@ -52,7 +52,7 @@
+ 	end
+ 
+ InsideOfTruck_Text_BoxPrintedWithMonLogo:
+-	.string "The box is printed with a POKéMON logo.\p"
+-	.string "It's a POKéMON brand moving and\n"
+-	.string "delivery service.$"
++	.string "CIR: Brr! This box\n"
++	.string "is frozen solid.\p"
++	.string "Even the truck feels cold.$"
+ 
