@@ -1,0 +1,15 @@
+Rebuilt pokepka-demo.gba: ef0d2310986a13051cc30e15f5d19721a28dd47691ef9523a9bba15089edbc0c
+mGBA 0.10.5, 240×160, cold boot with a temporary 131072-byte SRAM copy.
+Starting SRAM SHA-256: d45f0c2cb187bd58693e58841899025518cb39b7b0a96dcf2a3dfd8251a6c62f (not distributed).
+
+Scenario     Frame  Label       Observed
+truck         4500  title       Emerald title screen
+truck         5939  truck       InsideOfTruck after debug warp
+truck         6259  littleroot  SCARLET MANSION name popup; rain visible
+party         5927  party       Cirno Lv20 with Treecko's unchanged sprite
+box           6424  box_page1   CIR: Brr! This box / is frozen solid.
+
+Reproduce with build/boots.shot ROM PREFIX --sram LOCAL_SAVE --keys scenarios/scarlet-SCENARIO.keys.
+Timelines assume the starting save and menu order above; use a fresh prefix for each run.
+The party also contains a previously saved Treecko nickname. New stats and types were verified from the ROM;
+this is not a save conversion or a battle proof. The Mom event is not used by these scenarios.
